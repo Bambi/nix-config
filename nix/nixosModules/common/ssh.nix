@@ -33,7 +33,7 @@ in
   environment.etc."ssh/trusted_user_ca".source = ../../../identities/id_ed25519_ca_sk.pub;
 
   programs.ssh = {
-    startAgent = true;
+    # startAgent = true;
     # Each hosts public key
     knownHosts = builtins.mapAttrs
       (name: _: {

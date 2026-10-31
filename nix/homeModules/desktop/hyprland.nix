@@ -14,7 +14,7 @@ with lib; {
     ];
     settings = {
       monitor = ",preferred,auto,1";
-      windowrule = [ "fullscreen,class:^(wlogout)$" "animation fade,class:^(wlogout)$" ];
+      # windowrule = [ "fullscreen,class:^(wlogout)$" "animation fade,class:^(wlogout)$" ];
       workspace = "s[true],gapsout:150";
       general = {
         gaps_in = 6;
@@ -69,7 +69,7 @@ with lib; {
         ];
       };
       dwindle = {
-        pseudotile = true;
+        # pseudotile = true;
         preserve_split = true;
       };
       master = {
@@ -103,7 +103,7 @@ with lib; {
         "$modifier SHIFT,W,exec,firefox"
         "$modifier SHIFT,T,exec,thunar"
         "$modifier CONTROL,X,killactive,"
-        "$modifier SHIFT,I,togglesplit,"
+        # "$modifier SHIFT,I,togglesplit,"
         "$modifier,F,fullscreen,"
         "$modifier SHIFT,F,togglefloating,"
         "$modifier SHIFT_CONTROL,C,exit,"
@@ -194,11 +194,13 @@ with lib; {
         ''
           exec-once = systemctl --user import-environment QT_QPA_PLATFORMTHEME WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
           exec-once = hyprctl setcursor Bibata-Modern-Amber 20
+          exec-once = ${pkgs.noctalia}/bin/noctalia
         ''
       ];
   };
+  home.file.".config/noctalia/config.toml".file = ./noctalia-config.toml;
   programs.hyprlock = {
-    enable = true;
+    enable = false;
     settings = {
       general = {
         disable_loading_bar = true;
@@ -231,7 +233,7 @@ with lib; {
     };
   };
   services.hypridle = {
-    enable = true;
+    enable = false;
     settings = {
       general = {
         after_sleep_cmd = "hyprctl dispatch dpms on";

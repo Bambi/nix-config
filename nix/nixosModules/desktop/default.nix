@@ -8,6 +8,7 @@
     ./sound.nix
     ./system.nix
     ./plymouth.nix
+    ./dms.nix
   ];
 
   environment = {
