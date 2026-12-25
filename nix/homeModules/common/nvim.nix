@@ -17,7 +17,6 @@
           clang.enable = true;
           markdown.enable = true;
           python.enable = true;
-          enableLSP = true;
           enableTreesitter = true;
           enableFormat = true;
           enableExtraDiagnostics = true;

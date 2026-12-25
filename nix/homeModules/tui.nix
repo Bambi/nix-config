@@ -6,7 +6,7 @@
     ./common/kakoune.nix
     ./common/tmux
     ./common/dev.nix
-    # ./common/nvim.nix
+    ./common/nvim.nix
     ./common/bottom.nix
     ./common/git
     ./common/nnn.nix
