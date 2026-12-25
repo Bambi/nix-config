@@ -20,6 +20,7 @@
 
   home = {
     packages = with pkgs; [
+      argc
       duf
       fd
       btop

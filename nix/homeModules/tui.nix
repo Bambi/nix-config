@@ -22,6 +22,7 @@
 
   home = {
     packages = with pkgs; [
+      devenv
       pv
       just
       age
