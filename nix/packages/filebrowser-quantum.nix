@@ -1,4 +1,4 @@
-{ lib, fetchFromGitHub, buildGo124Module, buildNpmPackage, }:
+{ lib, fetchFromGitHub, buildGo125Module, buildNpmPackage, }:
 let
   version = "0.8.6-beta";
 
@@ -35,7 +35,7 @@ let
   };
 
 in
-buildGo124Module {
+buildGo125Module {
   pname = "filebrowser-quantum";
   inherit version src;
 

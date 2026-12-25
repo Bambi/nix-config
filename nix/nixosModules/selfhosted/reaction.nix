@@ -1,5 +1,4 @@
 { config, ... }: {
-  imports = [ ./_reaction.nix ];
   services.reaction = {
     enable = true;
     runAsRoot = true;

@@ -52,10 +52,12 @@
   };
   services.resolved = {
     enable = true;
-    llmnr = "false";
-    dnssec = "true";
-    fallbackDns = [ "8.8.8.8" ];
-    dnsovertls = "opportunistic";
+    settings.Resolve = {
+      LLMNR = "false";
+      DNSSEC = "true";
+      FallbackDNS = [ "8.8.8.8" ];
+      DNSOverTLS = "opportunistic";
+    };
   };
 
   # Enable Flakes and the new command-line tool

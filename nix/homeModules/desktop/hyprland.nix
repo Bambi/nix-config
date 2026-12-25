@@ -198,7 +198,7 @@ with lib; {
         ''
       ];
   };
-  home.file.".config/noctalia/config.toml".file = ./noctalia-config.toml;
+  home.file.".config/noctalia/config.toml".source = ./noctalia-config.toml;
   programs.hyprlock = {
     enable = false;
     settings = {

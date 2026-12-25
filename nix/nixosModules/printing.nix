@@ -1,9 +1,9 @@
 { config, pkgs, ... }:
 let
   dcp-7010-ppd = builtins.fetchurl {
-    url = "https://www.openprinting.org/ppd-o-matic.php?driver=hl1250&printer=Brother-DCP-7010&show=0";
+    url = "https://openprinting.org/ppds/Brother-DCP-7010-hl1250.ppd";
     name = "brother-dcp-7010.ppd";
-    sha256 = "sha256:01i9jijd7iv0w0y8xw07i71rgm7q27h51jibd2sizs9lh1wl4nmd";
+    sha256 = "sha256-rVpCeYA06R+1aCvKUOAR+NSXw4kH8I484GDH02SUKQY=";
   };
   allUsers = builtins.attrNames config.users.users;
   normalUsers = builtins.filter (user: config.users.users.${user}.isNormalUser) allUsers;

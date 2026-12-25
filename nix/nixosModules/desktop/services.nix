@@ -9,7 +9,7 @@
       };
     };
     dbus.packages = with pkgs; [
-      xfce.xfconf
+      xfconf
       gnome2.GConf
     ];
     tumbler.enable = true;
