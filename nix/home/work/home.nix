@@ -31,21 +31,33 @@
   programs = {
     git.package = pkgs.gitSVN;
     ssh = {
-      matchBlocks = {
-        extremenetworks = {
-          host = "*.extremenetworks.com";
-          user = "asgambato";
-          identityFile = "~/.ssh/id_rsa_ipanema";
+      enable = true;
+      enableDefaultConfig = false;
+      settings = {
+        "*.extremenetworks.com" = {
+          User = "asgambato";
+          IdentityFile = "~/.ssh/id_rsa_ipanema";
         };
         frfonagn01 = {
-          hostname = "frfonagn01.extremenetwork.com";
+          HostName = "frfonagn01.extremenetwork.com";
         };
         frfonagn02 = {
-          hostname = "frfonagn02.extremenetwork.com";
+          HostName = "frfonagn02.extremenetwork.com";
         };
-        local = {
-          host = "*.local";
-          identityFile = "~/.ssh/id_rsa_ipanema";
+        "*.local" = {
+          IdentityFile = "~/.ssh/id_rsa_ipanema";
+        };
+        "*" = {
+          AddKeysToAgent = "no";
+          Compression = false;
+          ControlMaster = "no";
+          ControlPath = "~/.ssh/master-%r@%n:%p";
+          ControlPersist = "no";
+          ForwardAgent = false;
+          HashKnownHosts = false;
+          ServerAliveCountMax = 3;
+          ServerAliveInterval = 0;
+          UserKnownHostsFile = "~/.ssh/known_hosts";
         };
       };
     };

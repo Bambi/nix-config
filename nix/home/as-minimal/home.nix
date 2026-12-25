@@ -10,37 +10,28 @@ in
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
-    matchBlocks = {
-      myhosts = {
-        host = (builtins.concatStringsSep " " localHostnames) + " *.as.dedyn.io *.mesh";
-        identityFile = "~/.ssh/${config.my.sshIdFile}";
-        forwardAgent = true;
-        # extraOptions = {
-        #   AddKeysToAgent = "yes";
-        # };
+    settings = {
+      "${(builtins.concatStringsSep " " localHostnames) + " *.as.dedyn.io *.mesh"}" = {
+        IdentityFile = "~/.ssh/${config.my.sshIdFile}";
+        ForwardAgent = true;
+        AddKeysToAgent = "yes";
       };
-      github = {
-        host = "github github.com";
-        forwardAgent = true;
-        hostname = "github.com";
-        identityFile = "~/.ssh/${config.my.sshIdFile}";
+      "github github.com" = {
+        ForwardAgent = true;
+        HostName = "github.com";
+        IdentityFile = "~/.ssh/${config.my.sshIdFile}";
       };
       "*" = {
-        forwardAgent = false;
-        addKeysToAgent = "no";
-        compression = false;
-        serverAliveInterval = 0;
-        serverAliveCountMax = 3;
-        hashKnownHosts = false;
-        userKnownHostsFile = "~/.ssh/known_hosts";
-        controlMaster = "no";
-        controlPath = "~/.ssh/master-%r@%n:%p";
-        controlPersist = "no";
-      };
-    };
-    settings = {
-      myhosts = {
-        AddKeysToAgent = "yes";
+        ForwardAgent = false;
+        AddKeysToAgent = "no";
+        Compression = false;
+        ServerAliveInterval = 0;
+        ServerAliveCountMax = 3;
+        HashKnownHosts = false;
+        UserKnownHostsFile = "~/.ssh/known_hosts";
+        ControlMaster = "no";
+        ControlPath = "~/.ssh/master-%r@%n:%p";
+        ControlPersist = "no";
       };
     };
   };
