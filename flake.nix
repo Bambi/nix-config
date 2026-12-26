@@ -38,7 +38,7 @@
       flake = false;
     };
     nixos-wsl = {
-      url = "github:nix-community/nixos-wsl/2511.7.1";
+      url = "github:nix-community/nixos-wsl/2605.7.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     yazi-plugins = {
