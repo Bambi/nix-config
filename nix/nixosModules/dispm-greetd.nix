@@ -17,7 +17,7 @@
       fish
     '';
     etc."greetd/hyprland.conf".text = ''
-      exec-once = ${lib.getExe config.programs.regreet.package}; ${pkgs.hyprland}/bin/hyprctl dispatch exit
+      exec-once = ${lib.getExe config.services.displayManager.regreet.package}; ${pkgs.hyprland}/bin/hyprctl dispatch exit
       misc {
         disable_hyprland_logo = true
         disable_splash_rendering = true
@@ -26,7 +26,7 @@
     '';
   };
 
-  programs.regreet = {
+  services.displayManager.regreet = {
     enable = true;
     settings = {
       background = {

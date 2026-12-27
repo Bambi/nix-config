@@ -1,19 +1,16 @@
-{ lib, ... }: {
-  programs.dms-shell = {
+{ lib, pkgs, ... }: {
+  programs.dux-shell = {
     enable = true;
 
     systemd = {
-      enable = true;             # Systemd service for auto-start
-      restartIfChanged = true;   # Auto-restart dms.service when dms-shell changes
+      enable = true; # Systemd service for auto-start
+      restartIfChanged = true; # Auto-restart dms.service when dux-shell changes
     };
-
-    # Core features
-    enableSystemMonitoring = true;     # System monitoring widgets
-    enableVPN = false;                 # VPN management widget
-    enableDynamicTheming = true;       # Wallpaper-based theming (matugen)
-    enableAudioWavelength = true;      # Audio visualizer (cava)
-    enableCalendarEvents = true;       # Calendar integration (khal)
   };
+
+  # Calendar backend for Dux Shell (matugen and cava are now bundled by default)
+  environment.systemPackages = [ pkgs.khal ];
+
   programs.niri.enable = true;
 
   # Keep DMS tied to the Niri session, not a different desktop session.

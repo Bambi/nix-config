@@ -15,6 +15,7 @@
     ./common/nb.nix
     ./common/nix.nix
     ./common/navi.nix
+    ./common/ai.nix
   ]; # ++ pkgs.lib.optionals config.home.my.bash [ ./common/bash.nix ];
 
   # enable unfree packages

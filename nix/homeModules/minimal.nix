@@ -85,5 +85,5 @@
   news.display = "silent";
 
   # Nicely reload system units when changing configs
-  systemd.user.startServices = lib.mkIf pkgs.stdenv.isLinux "sd-switch";
+  systemd.user.startServices = lib.mkIf pkgs.stdenv.hostPlatform.isLinux "sd-switch";
 }

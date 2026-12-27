@@ -2,13 +2,13 @@
   description = "NixOS/home-manager Configuration";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     flakelight = {
       url = "github:nix-community/flakelight";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     sops-nix = {
@@ -38,7 +38,7 @@
       flake = false;
     };
     nixos-wsl = {
-      url = "github:nix-community/nixos-wsl/2605.7.2";
+      url = "github:nix-community/nixos-wsl/2611.7.3";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     yazi-plugins = {

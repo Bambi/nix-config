@@ -1,6 +1,5 @@
 { pkgs, bootTheme ? "circle", ... }: {
   boot = {
-    initrd.verbose = false;
     kernelParams = [
       "quiet"
       "splash"

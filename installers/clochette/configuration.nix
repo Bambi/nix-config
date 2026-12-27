@@ -5,30 +5,33 @@
     inputs.disko.nixosModules.disko
   ];
 
-  environment.systemPackages = with pkgs; [
-    curl
-    rsync
-    diskrsync
-    helix
-    partclone
-    bat
-    inputs'.disko.packages.disko
-  ];
+  environment = {
+    systemPackages = with pkgs; [
+      curl
+      rsync
+      diskrsync
+      helix
+      partclone
+      bat
+      inputs'.disko.packages.disko
+    ];
+
+    # Use helix as the default editor
+    variables.EDITOR = "hx";
+    etc = {
+      "ssh/authorized_principals".text = ''
+        cert-authority,principals=as ${builtins.readFile ../../identities/id_ed25519_ca_sk.pub}
+      '';
+      "ssh/ca.pub".source = ../../identities/id_ed25519_ca_sk.pub;
+      "ssh/trusted_user_ca".source = ../../identities/id_ed25519_ca_sk.pub;
+    };
+  };
 
   # The default compression-level is (6) and takes too long on some machines (>30m). 3 takes <2m
   isoImage.squashfsCompression = "zstd -Xcompression-level 22";
 
   # we don't want to generate filesystem entries on this image
   disko.enableConfig = lib.mkDefault false;
-
-  # Use helix as the default editor
-  environment.variables.EDITOR = "hx";
-  environment.etc = {
-    "ssh/authorized_principals".text = ''
-      cert-authority,principals=as ${builtins.readFile ../../identities/id_ed25519_ca_sk.pub}
-    '';
-    "ssh/ca.pub".source = ../../identities/id_ed25519_ca_sk.pub;
-  };
 
   networking = {
     hostName = "clochette";
@@ -92,7 +95,6 @@
 
   users.users.root.openssh.authorizedKeys.keyFiles =
     [ ../../identities/id_ed25519_as.pub ];
-  environment.etc."ssh/trusted_user_ca".source = ../../identities/id_ed25519_ca_sk.pub;
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   system.stateVersion = "24.05";

@@ -10,7 +10,6 @@
     };
     dbus.packages = with pkgs; [
       xfconf
-      gnome2.GConf
     ];
     tumbler.enable = true;
     flatpak.enable = true;
