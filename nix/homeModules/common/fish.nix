@@ -1,5 +1,4 @@
-{ pkgs, ... }: {
-
+{ pkgs, lib, ... }: {
   programs.fish = {
     enable = true;
 
@@ -75,6 +74,12 @@
     # '';
 
     loginShellInit = ''
+    '';
+
+    interactiveShellInit = lib.mkAfter ''
+      fish_config theme choose "Bay Cruise"
+      # Déclenche direnv uniquement au changement de dossier (PWD) et au démarrage
+      ${lib.getExe pkgs.direnv} hook fish | sed 's/--on-event fish_prompt/--on-variable PWD/g' | source
     '';
   };
 

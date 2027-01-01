@@ -77,6 +77,8 @@
         whitelist.prefix = [ "/home/as/dev" ];
       };
       nix-direnv.enable = true;
+      # On désactive l'intégration par défaut qui utilise --on-event fish_prompt
+      enableFishIntegration = false;
     };
   };
 

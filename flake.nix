@@ -42,11 +42,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     yazi-plugins = {
-      url = "github:yazi-rs/plugins?rev=9a095057d698aaaedc4dd23d638285bd3fd647e9";
+      url = "github:yazi-rs/plugins?rev=a2dbdf04ea1468f5439b038277ff225b79870911";
       flake = false;
     };
     yazi-starship = {
-      url = "github:Rolv-Apneseth/starship.yazi?rev=6fde3b2d9dc9a12c14588eb85cf4964e619842e6";
+      url = "github:Rolv-Apneseth/starship.yazi?rev=db3526e0b8b104f9278036ceb285211fc7642720";
       flake = false;
     };
     namaka = {

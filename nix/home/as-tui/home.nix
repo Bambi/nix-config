@@ -1,4 +1,4 @@
-{ config, ... }: {
+{ pkgs, config, ... }: {
   sops = {
     secrets = {
       taskwarrior_sync = { };
@@ -13,5 +13,6 @@
   home = {
     username = "as";
     homeDirectory = "/home/as";
+    packages = with pkgs; [ lix ];
   };
 }

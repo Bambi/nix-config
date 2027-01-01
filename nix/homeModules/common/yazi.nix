@@ -48,12 +48,12 @@
         }
         {
           on = "i";
-          run = "shell '${pkgs.bat}/bin/bat --paging=always --color=always \"$0\"' --confirm --block";
+          run = "shell --confirm --block '${pkgs.bat}/bin/bat --paging=always --color=always \"%h\"'";
           desc = "View file";
         }
         {
           on = "I";
-          run = "shell '${pkgs.bat}/bin/bat --paging=always --color=always --decorations never \"$0\"' --confirm --block";
+          run = "shell --confirm --block '${pkgs.bat}/bin/bat --paging=always --color=always --decorations never \"%h\"'";
           desc = "View file without line numbers";
         }
         {
